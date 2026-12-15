@@ -18,22 +18,22 @@ ralph-loop template, so it compounds *how we work*. Design:
 
 ## Feeds
 
-- AGENT_LEARNINGS.md / LEARNINGS.md across our repos
-- ai-agents-research cross-repo learnings digest
-- Local Claude Code session memory and plans via `config/compound.env`. These
-  are local paths, not available on CI runners (#19)
+- ai-agents-research `docs/learnings/`: the cross-repo digest and the learnings
+  collected from our public repos
+- ai-agents-research `AGENT_LEARNINGS.md`
+
+The weekly workflow reads only these public files. Local Claude Code session
+memory and plans never reach a runner (#19).
 
 ## Stories
 
-- Scan all LEARNINGS.md files, extract actionable patterns
-- Scan all AGENT_LEARNINGS.md files, extract recurring issues
+- Read the collected learnings, extract recurring, actionable patterns
 - Generate PRD with stories for highest-impact template improvements
 - Implement via strict TDD (Red-Green-Refactor)
-- Write back novel learnings to ai-agents-research
 
 ## Constraints
 
 - Must not break existing functionality
 - Uni-directional: changes land via pull request in this repo, never pushed to
   the template; the owner picks good changes back (mechanism open in #32)
-- Max budget per weekly run: configurable via RALPH_MAX_ITERATIONS
+- Cost and iteration limits per run: see [configuration.md](configuration.md)

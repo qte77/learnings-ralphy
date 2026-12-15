@@ -36,10 +36,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `docs/configuration.md`: the two jobs of the workflow, the owner setup before the first run and the
+  run settings (Refs #19)
+- `config/loop-instruction.md`: the paths and commands that the loop may use when it works on the template
+- `.github/dependabot.yml` entries for the `ralph` submodule and for the CLI lockfile
 - `CHANGELOG.md` in Keep a Changelog format (#23)
 
 ### Changed
 
+- A run opens a PR with one file, `upstream/<run id>.patch`, which nothing in this repo applies
+- `config/prd-generation-prompt.md` uses only files that the workflow checks out, names the allowed paths and
+  states the PRD format. The two cc-meta skills are gone, because a runner has no session data for them
 - `ralphy-weekly.yaml`: the weekly `schedule` trigger is commented out until the workflow secrets exist; `workflow_dispatch` stays (Refs #22 and #19).
 - Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
   `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([docs](https://code.claude.com/docs/en/env-vars))
@@ -53,7 +60,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.github/dependabot.yml` groups `github-actions` updates into
   `actions-security-updates` and `actions-version-updates` (minor/patch)
 
+### Removed
+
+- `make ralphy_generate_prd` and `make ralphy_evolve`, which ran `claude` with `bypassPermissions`.
+  `gh workflow run ralphy-weekly.yaml` replaces them
+
 ### Security
 
+- `ralphy-weekly.yaml` is split into two jobs. The job that runs agent-written code holds the API key, in the
+  `claude-loop` environment, and has no write access. The job with the write token judges the agent's patch
+  with the template's scripts and runs nothing that the agent made. `bypassPermissions`, the piped install
+  script and `git submodule update --remote` are gone; the Claude Code CLI and bats come from a lockfile
+  (Refs #22)
 - `actions/checkout` in `ralphy-weekly.yaml` pinned to its full commit SHA; tag refs now fail at
   workflow startup under the repo's Actions allow-list policy

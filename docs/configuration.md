@@ -1,0 +1,46 @@
+# Configuration
+
+## Weekly workflow
+
+`.github/workflows/ralphy-weekly.yaml` starts by hand only. It has two jobs:
+
+| Job | Holds | Does |
+| --- | --- | --- |
+| `agent` | the API key, read access | writes a PRD from the public learnings, runs the loop on a copy of the template, packs a patch |
+| `propose` | the write token | judges the patch with the template's scripts, adds it as `upstream/<run id>.patch` and opens a PR |
+
+The PR holds one file that nothing here runs or applies. Both jobs use the template at the commit of the `ralph`
+submodule. The design and its limits are in the template's `docs/research/agentic-ci-hardening.md`.
+
+### Owner setup before the first run
+
+1. Claude Console: a workspace of its own with a spend limit, and a key in it for this repository only. The limits
+   in the workflow are the CLI's own estimates, so the spend limit is the hard bound.
+2. Settings, Environments: create `claude-loop`.
+   - Deployment branches: "Selected branches and tags", with `main` as the only entry.
+   - Required reviewer: the owner. Leave "Prevent self-review" off and turn admin bypass off.
+   - Environment secret `ANTHROPIC_API_KEY` with the key from step 1. Delete a repository secret of that name.
+3. Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests" is on. Without it the
+   run leaves the branch, but no PR.
+
+Create the environment first. GitHub makes a missing one at the first run, without any protection.
+
+### After a run
+
+- The PR is opened with the workflow's own token, so GitHub holds its Actions workflows until they are
+  approved on the PR.
+- Read the patch before anyone applies it. The PR text names the parts to read first and has the apply steps.
+- The run summary has the commits of both inputs. The artifact `candidate` is kept for three days.
+- A run that fails or hits its time limit opens no PR, but its patch is still in the artifact.
+
+### Settings
+
+They are in the `env:` block of the `agent` job: the cost limits, turns per call, tools and timeouts. The number
+of loop iterations is the last argument of the "Run the loop" step. The prompts are `config/prd-generation-prompt.md`
+and `config/loop-instruction.md`.
+
+## Compound-learning variables
+
+`config/compound.env` is sourced by `.scaffolds/contrib.sh`, for local work. The weekly workflow does not read
+it and sets `COMPOUND_ENABLED=false`. Its paths are fixed to the qte77 Codespace layout; making them overridable
+and describing each variable is open in [#19](https://github.com/qte77/learnings-ralphy/issues/19).

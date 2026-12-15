@@ -7,21 +7,22 @@
 
 ## What
 
-> **Status:** not yet running end to end. The weekly workflow has never succeeded and is disabled; fixes are
-> tracked in [issues](https://github.com/qte77/learnings-ralphy/issues).
+> **Status:** not yet running end to end. The workflow is rebuilt and starts by hand only; it waits for the
+> [owner setup](docs/configuration.md#owner-setup-before-the-first-run) and its first run.
 
 - Compounds *how we work*: learnings and agent memories from our repos become improvements to the ralph-loop template
-- Weekly cycle: synthesize → PRD → ralph TDD loop → pull request in this repo
+- One run: synthesize → PRD → ralph TDD loop → a patch file in a pull request here
 - Never pushes to the template; good changes are picked back by the owner
 - Sibling of [research-ralphy](https://github.com/qte77/research-ralphy), which does the same for external research
 
 ## How
 
 ```bash
-make ralphy_evolve   # generate PRD from learnings, then run the ralph loop
+gh workflow run ralphy-weekly.yaml   # write a PRD from learnings, run the ralph loop, open a PR with the patch
 ```
 
-Feeds, target and constraints: [docs/UserStory.md](docs/UserStory.md). Agent conventions: [AGENTS.md](AGENTS.md).
+Feeds, target and constraints: [docs/UserStory.md](docs/UserStory.md). Owner setup, run settings and
+`config/compound.env` variables: [docs/configuration.md](docs/configuration.md). Agent conventions: [AGENTS.md](AGENTS.md).
 
 ## Why
 
