@@ -44,6 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` link to it is removed. Claude Code
+  loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 - A run opens a PR with one file, `upstream/<run id>.patch`, which nothing in this repo applies
 - `config/prd-generation-prompt.md` uses only files that the workflow checks out, names the allowed paths and
   states the PRD format. The two cc-meta skills are gone, because a runner has no session data for them
