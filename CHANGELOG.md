@@ -44,6 +44,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The `ralph` submodule moves from `0155bd05` to `0352bf66` (three commits). The scripts that the weekly
+  workflow calls are unchanged. New in the template: the hosted dry run and its record, and `AGENTS.md`
+  as the only agent instruction file there.
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` link to it is removed. Claude Code
   loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 - A run opens a PR with one file, `upstream/<run id>.patch`, which nothing in this repo applies
