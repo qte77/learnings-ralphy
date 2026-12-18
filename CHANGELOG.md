@@ -39,7 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/configuration.md`: the two jobs of the workflow, the owner setup before the first run and the
   run settings (Refs #19)
 - `config/loop-instruction.md`: the paths and commands that the loop may use when it works on the template
-- `.github/dependabot.yml` entries for the `ralph` submodule and for the CLI lockfile
+- `.github/dependabot.yml` entries for the `ralph` submodule (monthly) and for the CLI lockfile (weekly)
 - `CHANGELOG.md` in Keep a Changelog format (#23)
 
 ### Changed
@@ -63,7 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   plugin marketplace, Dependabot (#16)
 - `actions/checkout` bumped from v4 to v7 (#17)
 - `.github/dependabot.yml` groups `github-actions` updates into
-  `actions-security-updates` and `actions-version-updates` (minor/patch)
+  `actions-security-updates` and `actions-version-updates` (monthly, major versions included)
 
 ### Removed
 
